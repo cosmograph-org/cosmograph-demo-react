@@ -6,7 +6,7 @@ import { Tooltip } from './Tooltip'
 import type { GraphPoint, NodeType } from './types'
 import { useGraphData } from './useGraphData'
 
-const GRAPH_DATA_URL = '/data/health-ontology-demo.json'
+const GRAPH_DATA_URL = '/health-ontology-demo.json'
 
 export function HealthOntologyDemo() {
   const { data, error } = useGraphData(GRAPH_DATA_URL)

@@ -1,8 +1,8 @@
-import { CosmographProvider } from '@cosmograph/react'
+import type { Cosmograph as CosmographInstance } from '@cosmograph/cosmograph'
 import { useState } from 'react'
 
 import { ControlButtons } from './ControlButtons'
-import { Graph } from './Graph'
+import { GraphCanvas } from './GraphCanvas'
 import type { HealthOntologyGraphProps } from './types'
 
 export function HealthOntologyGraph({
@@ -13,18 +13,20 @@ export function HealthOntologyGraph({
   onStats,
 }: HealthOntologyGraphProps) {
   const [isRunning, setIsRunning] = useState(true)
+  const [cosmograph, setCosmograph] = useState<CosmographInstance | null>(null)
 
   return (
-    <CosmographProvider>
-      <Graph
+    <>
+      <GraphCanvas
         points={points}
         links={links}
         hasSelection={hasSelection}
+        onCosmographChange={setCosmograph}
         onSelect={onSelect}
         onStats={onStats}
         onSimulationRunningChange={setIsRunning}
       />
-      <ControlButtons isRunning={isRunning} />
-    </CosmographProvider>
+      <ControlButtons cosmograph={cosmograph} isRunning={isRunning} />
+    </>
   )
 }

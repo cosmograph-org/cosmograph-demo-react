@@ -1,14 +1,13 @@
-import { useCosmograph } from '@cosmograph/react'
+import type { Cosmograph } from '@cosmograph/cosmograph'
 
 import styles from './ControlButtons.module.css'
 
 interface ControlButtonsProps {
+  cosmograph: Cosmograph | null
   isRunning: boolean
 }
 
-export function ControlButtons({ isRunning }: ControlButtonsProps) {
-  const { cosmograph } = useCosmograph()
-
+export function ControlButtons({ cosmograph, isRunning }: ControlButtonsProps) {
   const togglePause = () => {
     if (!cosmograph) return
     if (isRunning) cosmograph.pause()
